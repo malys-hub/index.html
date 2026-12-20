@@ -1,0 +1,1253 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>С Новым 2027 годом!</title>
+  <style>
+    /* ===== БАЗОВЫЙ СБРОС И ПЕРЕМЕННЫЕ ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-page: #050711;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --card-radius: 28px;
+      --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: #f8fafc;
+      font-family: var(--font-main);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px 18px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(168, 85, 247, 0.08), transparent 42%),
+        var(--bg-page);
+    }
+
+    /* ===== ОБЁРТКА ПРИЛОЖЕНИЯ ===== */
+    .app-shell {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ===== КАРТОЧКА 9:16 ===== */
+    .card {
+      --card-bg: radial-gradient(circle at 50% 14%, #1e2a66 0%, #0d1229 56%, #060814 100%);
+      --card-border: rgba(147, 197, 253, 0.28);
+      --card-glow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 42px rgba(96, 165, 250, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --title-grad: linear-gradient(120deg, #ffffff 0%, #a5f3fc 42%, #e879f9 100%);
+      --accent-soft: rgba(96, 165, 250, 0.22);
+      --accent-border: rgba(147, 197, 253, 0.48);
+      --accent-text: #e0f2fe;
+      --accent-glow: rgba(96, 165, 250, 0.35);
+      --icon-glow: drop-shadow(0 0 24px rgba(96, 165, 250, 0.55));
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.14);
+
+      position: relative;
+      width: min(94vw, 390px);
+      height: min(82dvh, 720px);
+      border-radius: var(--card-radius);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-glow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 18px 18px;
+      text-align: center;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Тема 2: Золото */
+    .card.theme-gold {
+      --card-bg: radial-gradient(circle at 50% 15%, #3d2e14 0%, #1a150b 55%, #090806 100%);
+      --card-border: rgba(251, 191, 36, 0.32);
+      --card-glow: 0 22px 60px rgba(0, 0, 0, 0.72), 0 0 42px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 240, 196, 0.2);
+      --title-grad: linear-gradient(120deg, #fffbeb 0%, #fde68a 45%, #f59e0b 100%);
+      --accent-soft: rgba(245, 158, 11, 0.24);
+      --accent-border: rgba(251, 191, 36, 0.56);
+      --accent-text: #fef3c7;
+      --accent-glow: rgba(245, 158, 11, 0.36);
+      --icon-glow: drop-shadow(0 0 26px rgba(251, 191, 36, 0.55));
+    }
+
+    /* Тема 3: Хвоя */
+    .card.theme-pine {
+      --card-bg: radial-gradient(circle at 50% 15%, #0f3d32 0%, #091f1a 56%, #050d0b 100%);
+      --card-border: rgba(110, 231, 183, 0.26);
+      --card-glow: 0 22px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(254, 243, 199, 0.16);
+      --title-grad: linear-gradient(120deg, #fff7ed 0%, #a7f3d0 46%, #fda4af 100%);
+      --accent-soft: rgba(16, 185, 129, 0.24);
+      --accent-border: rgba(110, 231, 183, 0.52);
+      --accent-text: #d1fae5;
+      --accent-glow: rgba(52, 211, 153, 0.34);
+      --icon-glow: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5));
+    }
+
+    /* Тонкий внутренний блик сверху карточки */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 28%, transparent 80%, rgba(255, 255, 255, 0.04) 100%);
+      z-index: 1;
+    }
+
+    /* Слои снега и салюта */
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1;
+      will-change: transform;
+      animation: fallSnow linear infinite;
+    }
+
+    @keyframes fallSnow {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift, 24px), 780px, 0) rotate(360deg); }
+    }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* ===== КОНТЕНТ ВНУТРИ КАРТОЧКИ ===== */
+    .card-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth);
+    }
+
+    .view-container {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 0;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* --- Режим 1: Открытка --- */
+    .hero-icon {
+      font-size: 76px;
+      line-height: 1;
+      margin-bottom: 18px;
+      filter: var(--icon-glow);
+      animation: floatIcon 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.04); }
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 8.6vw, 38px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero-greeting {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: rgba(241, 245, 249, 0.88);
+      max-width: 295px;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .recipient-pill {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* --- Режим 2: Интерактивная анкета 2026 -> 2027 --- */
+    .quiz-view {
+      justify-content: flex-start;
+      align-items: stretch;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 2px 6px;
+      text-align: left;
+    }
+
+    .quiz-view::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quiz-heading {
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .glass-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 10px 11px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+
+    .glass-item.reveal {
+      animation: revealItem 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealItem {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .glass-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.62);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .opt-chip {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(248, 250, 252, 0.9);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .opt-chip:active {
+      transform: scale(0.94);
+    }
+
+    /* Когда в карточке уже выбран вариант — остальные мягко приглушаются */
+    .glass-item.has-selection .opt-chip:not(.selected) {
+      opacity: 0.38;
+    }
+
+    .opt-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+      box-shadow: 0 0 14px var(--accent-glow);
+      opacity: 1 !important;
+      animation: popChip 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popChip {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* В режиме «Чисто» для TikTok скрываем невыбранные варианты, если выбор уже сделан */
+    body.clean-mode .glass-item.has-selection .opt-chip:not(.selected) {
+      display: none;
+    }
+
+    body.clean-mode .glass-item.has-selection {
+      padding: 11px 14px;
+    }
+
+    body.clean-mode .glass-item.has-selection .opt-chip.selected {
+      font-size: 13.5px;
+      padding: 7px 14px;
+    }
+
+    /* Быстрые кнопки внутри анкеты (Сбросить выбор / Случайно) */
+    .quiz-tools {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    .quiz-tool-btn {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .quiz-tool-btn:active {
+      transform: scale(0.96);
+    }
+
+    body.clean-mode .quiz-tools {
+      display: none;
+    }
+
+    /* --- Футер карточки --- */
+    .card-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .footer-line {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    }
+
+    .footer-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.02em;
+    }
+
+    /* ===== ПАНЕЛЬ УПРАВЛЕНИЯ ПОД КАРТОЧКОЙ ===== */
+    .controls {
+      width: min(94vw, 390px);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 10px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .segmented {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.66);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .seg-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .theme-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-dot[data-theme="theme-neon"] {
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+    }
+
+    .theme-dot[data-theme="theme-gold"] {
+      background: linear-gradient(135deg, #fde68a, #d97706);
+    }
+
+    .theme-dot[data-theme="theme-pine"] {
+      background: linear-gradient(135deg, #34d399, #f43f5e);
+    }
+
+    .theme-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .action-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-color: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    }
+
+    /* ===== РЕЖИМ «ЧИСТО» ДЛЯ ЗАПИСИ ЭКРАНА ===== */
+    body.clean-mode .controls {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      height: 0;
+      padding: 0;
+      margin: 0;
+      border: none;
+      overflow: hidden;
+    }
+
+    body.clean-mode .app-shell {
+      gap: 0;
+    }
+
+    .exit-clean-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 40;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    body.clean-mode.show-exit .exit-clean-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== МОДАЛЬНОЕ ОКНО «ИЗМЕНИТЬ» (ТОЛЬКО ОТКРЫТКА И ИМЯ) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 5, 12, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 390px;
+      background: #0f1629;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.78);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field textarea {
+      resize: none;
+      min-height: 92px;
+      line-height: 1.45;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(96, 165, 250, 0.75);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.86);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      flex: 1;
+      border: none;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Главная вертикальная карточка 9:16 -->
+    <section id="card" class="card theme-neon" aria-label="Новогодняя открытка 2027">
+      <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+      <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+      <header class="card-header">
+        <span id="cardBadge" class="badge">2027 • TIKTOK</span>
+      </header>
+
+      <!-- Режим 1: Открытка -->
+      <div id="classicView" class="view-container">
+        <div class="hero-icon" id="heroIcon">🎄</div>
+        <h1 class="hero-title">С Новым<br />2027 годом!</h1>
+        <p id="cardGreeting" class="hero-greeting">Пусть этот год принесёт спокойствие, яркие победы, тёплые встречи и повод улыбаться каждый день.</p>
+        <span id="cardRecipient" class="recipient-pill">Для тебя ✨</span>
+      </div>
+
+      <!-- Режим 2: Интерактивная анкета 2026 -> 2027 -->
+      <div id="quizView" class="view-container quiz-view hidden">
+        <h2 class="quiz-heading">Итоги 2026 → 2027</h2>
+        <div id="quizList" class="quiz-list"></div>
+        <div class="quiz-tools">
+          <button type="button" id="quizRandomBtn" class="quiz-tool-btn">🎲 Случайно</button>
+          <button type="button" id="quizResetBtn" class="quiz-tool-btn">↺ Сбросить выбор</button>
+        </div>
+      </div>
+
+      <footer class="card-footer">
+        <div class="footer-line"></div>
+        <p id="cardFooterText" class="footer-text">Сохраняй • Отправляй близким</p>
+      </footer>
+    </section>
+
+    <!-- Компактная панель управления -->
+    <aside class="controls" aria-label="Панель управления">
+      <div class="controls-row">
+        <div class="segmented" role="tablist">
+          <button type="button" class="seg-btn active" data-mode="classic" role="tab" aria-selected="true">Открытка</button>
+          <button type="button" class="seg-btn" data-mode="quiz" role="tab" aria-selected="false">Анкета</button>
+        </div>
+
+        <div class="theme-pills" aria-label="Выбор темы">
+          <button type="button" class="theme-dot active" data-theme="theme-neon" title="Неон" aria-label="Тема Неон"></button>
+          <button type="button" class="theme-dot" data-theme="theme-gold" title="Золото" aria-label="Тема Золото"></button>
+          <button type="button" class="theme-dot" data-theme="theme-pine" title="Хвоя" aria-label="Тема Хвоя"></button>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="editBtn" class="action-btn">✏️ Изменить</button>
+        <button type="button" id="fireworksBtn" class="action-btn primary">🎆 Салют</button>
+        <button type="button" id="cleanBtn" class="action-btn">🎥 Чисто</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Кнопка выхода из режима записи (появляется по тапу) -->
+  <button type="button" id="exitCleanBtn" class="exit-clean-btn">Показать кнопки</button>
+
+  <!-- Скрытое модальное окно «Изменить» для текста открытки и имени -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Изменить открытку</h3>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <div class="field">
+        <label for="recipientInput">Подпись / имя</label>
+        <input id="recipientInput" type="text" maxlength="40" placeholder="Например: Для тебя ✨" />
+      </div>
+
+      <div class="field">
+        <label for="greetingInput">Текст поздравления</label>
+        <textarea id="greetingInput" maxlength="220" placeholder="Напиши тёплое поздравление..."></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="resetCardBtn" class="btn-secondary">Сбросить</button>
+        <button type="button" id="saveCardBtn" class="btn-save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ny2027_tiktok_app_v3';
+
+      const QUESTIONS = [
+        {
+          id: 'vibe',
+          title: 'Вайб 2026',
+          options: ['🔥 Огонь', '🌿 Спокойно', '🎢 Качели', '✨ Магия', '💪 Рост', '😴 Чилл']
+        },
+        {
+          id: 'year',
+          title: 'Как прошёл 2026?',
+          options: ['Лучший год', 'Непросто, но справился', 'Быстро пролетел', 'Много нового', 'Просто норм']
+        },
+        {
+          id: 'event',
+          title: 'Главное событие',
+          options: ['Новые друзья', 'Путешествие', 'Успех в деле/учёбе', 'Любовь', 'Переезд', 'Всё впереди']
+        },
+        {
+          id: 'plans',
+          title: 'Планы на 2027',
+          options: ['Больше путешествий', 'Прокачать себя', 'Заработать больше', 'Найти любовь', 'Заняться здоровьем', 'Просто быть счастливым']
+        },
+        {
+          id: 'thanks',
+          title: 'Кому сказать спасибо?',
+          options: ['Семье', 'Друзьям', 'Любимому человеку', 'Себе за стойкость', 'Всем вокруг']
+        },
+        {
+          id: 'promise',
+          title: 'Обещание себе',
+          options: ['Не переживать', 'Верить в себя', 'Ценить моменты', 'Не откладывать мечты', 'Чаще отдыхать']
+        }
+      ];
+
+      const DEFAULTS = {
+        theme: 'theme-neon',
+        mode: 'classic',
+        greeting: 'Пусть этот год принесёт спокойствие, яркие победы, тёплые встречи и повод улыбаться каждый день.',
+        recipient: 'Для тебя ✨',
+        selections: {}
+      };
+
+      let state = {
+        theme: DEFAULTS.theme,
+        mode: DEFAULTS.mode,
+        greeting: DEFAULTS.greeting,
+        recipient: DEFAULTS.recipient,
+        selections: {}
+      };
+
+      let hideExitTimer = null;
+
+      /* DOM элементы */
+      const card = document.getElementById('card');
+      const snowLayer = document.getElementById('snowLayer');
+      const canvas = document.getElementById('fxCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const cardBadge = document.getElementById('cardBadge');
+      const heroIcon = document.getElementById('heroIcon');
+      const cardGreeting = document.getElementById('cardGreeting');
+      const cardRecipient = document.getElementById('cardRecipient');
+      const cardFooterText = document.getElementById('cardFooterText');
+
+      const classicView = document.getElementById('classicView');
+      const quizView = document.getElementById('quizView');
+      const quizList = document.getElementById('quizList');
+      const quizRandomBtn = document.getElementById('quizRandomBtn');
+      const quizResetBtn = document.getElementById('quizResetBtn');
+
+      const segBtns = document.querySelectorAll('.seg-btn');
+      const themeDots = document.querySelectorAll('.theme-dot');
+      const editBtn = document.getElementById('editBtn');
+      const fireworksBtn = document.getElementById('fireworksBtn');
+      const cleanBtn = document.getElementById('cleanBtn');
+      const exitCleanBtn = document.getElementById('exitCleanBtn');
+
+      const editModal = document.getElementById('editModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const recipientInput = document.getElementById('recipientInput');
+      const greetingInput = document.getElementById('greetingInput');
+      const resetCardBtn = document.getElementById('resetCardBtn');
+      const saveCardBtn = document.getElementById('saveCardBtn');
+
+      /* ===== 1. localStorage ===== */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          state.theme = parsed.theme || DEFAULTS.theme;
+          state.mode = parsed.mode || DEFAULTS.mode;
+          state.greeting = typeof parsed.greeting === 'string' ? parsed.greeting : DEFAULTS.greeting;
+          state.recipient = typeof parsed.recipient === 'string' ? parsed.recipient : DEFAULTS.recipient;
+          if (parsed.selections && typeof parsed.selections === 'object') {
+            state.selections = { ...parsed.selections };
+          }
+        } catch (e) {
+          /* Игнорируем ошибки хранилища */
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          /* Игнорируем ошибки хранилища */
+        }
+      }
+
+      /* ===== 2. Снежинки и искры ===== */
+      function initSnow() {
+        snowLayer.innerHTML = '';
+        const symbols = ['❄', '✦', '•', '✧', '•'];
+        const total = 30;
+        for (let i = 0; i < total; i++) {
+          const el = document.createElement('span');
+          el.className = 'flake';
+          const sym = symbols[i % symbols.length];
+          el.textContent = sym;
+          const left = Math.random() * 100;
+          const size = sym === '•' ? 6 + Math.random() * 6 : 9 + Math.random() * 12;
+          const dur = 6 + Math.random() * 8;
+          const delay = -Math.random() * dur;
+          const drift = (Math.random() - 0.5) * 46;
+
+          el.style.left = left + '%';
+          el.style.fontSize = size + 'px';
+          el.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
+          el.style.animationDuration = dur + 's';
+          el.style.animationDelay = delay + 's';
+          el.style.setProperty('--drift', drift + 'px');
+          snowLayer.appendChild(el);
+        }
+      }
+
+      /* ===== 3. Темы ===== */
+      function applyTheme(themeName) {
+        state.theme = themeName;
+        card.classList.remove('theme-neon', 'theme-gold', 'theme-pine');
+        card.classList.add(themeName);
+        heroIcon.textContent = themeName === 'theme-gold' ? '✨' : '🎄';
+        themeDots.forEach((dot) => {
+          dot.classList.toggle('active', dot.dataset.theme === themeName);
+        });
+      }
+
+      /* ===== 4. Открытка и интерактивная анкета ===== */
+      function renderClassic() {
+        cardGreeting.textContent = state.greeting || DEFAULTS.greeting;
+        if (state.recipient && state.recipient.trim()) {
+          cardRecipient.textContent = state.recipient.trim();
+          cardRecipient.classList.remove('hidden');
+        } else {
+          cardRecipient.classList.add('hidden');
+        }
+      }
+
+      function renderQuiz(animate) {
+        quizList.innerHTML = '';
+
+        QUESTIONS.forEach((q, idx) => {
+          const selectedVal = state.selections[q.id] || '';
+          const box = document.createElement('div');
+          box.className = 'glass-item';
+          if (selectedVal) box.classList.add('has-selection');
+
+          if (animate) {
+            box.classList.add('reveal');
+            box.style.animationDelay = (idx * 70) + 'ms';
+          } else {
+            box.style.opacity = '1';
+            box.style.transform = 'none';
+          }
+
+          const lbl = document.createElement('div');
+          lbl.className = 'glass-label';
+          lbl.textContent = q.title;
+          box.appendChild(lbl);
+
+          const grid = document.createElement('div');
+          grid.className = 'options-grid';
+
+          q.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-chip';
+            if (selectedVal === opt) btn.classList.add('selected');
+            btn.textContent = opt;
+
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (state.selections[q.id] === opt) {
+                delete state.selections[q.id];
+              } else {
+                state.selections[q.id] = opt;
+                const cardRect = card.getBoundingClientRect();
+                const btnRect = btn.getBoundingClientRect();
+                spawnBurst(
+                  btnRect.left - cardRect.left + btnRect.width / 2,
+                  btnRect.top - cardRect.top + btnRect.height / 2,
+                  14
+                );
+              }
+              saveState();
+              renderQuiz(false);
+            });
+
+            grid.appendChild(btn);
+          });
+
+          box.appendChild(grid);
+          quizList.appendChild(box);
+        });
+      }
+
+      function applyMode(mode) {
+        state.mode = mode;
+        segBtns.forEach((btn) => {
+          const active = btn.dataset.mode === mode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        if (mode === 'quiz') {
+          classicView.classList.add('hidden');
+          quizView.classList.remove('hidden');
+          cardBadge.textContent = '2026 → 2027 • ИТОГИ';
+          cardFooterText.textContent = 'Нажимай на свои варианты';
+          renderQuiz(true);
+        } else {
+          quizView.classList.add('hidden');
+          classicView.classList.remove('hidden');
+          cardBadge.textContent = '2027 • TIKTOK';
+          cardFooterText.textContent = 'Сохраняй • Отправляй близким';
+          renderClassic();
+        }
+      }
+
+      /* ===== 5. Модальное окно «Изменить» ===== */
+      function openModal() {
+        recipientInput.value = state.recipient;
+        greetingInput.value = state.greeting;
+        editModal.classList.add('open');
+      }
+
+      function closeModal() {
+        editModal.classList.remove('open');
+      }
+
+      /* ===== 6. Салют и искры на Canvas ===== */
+      const particles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        const rect = card.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getThemeColors() {
+        if (state.theme === 'theme-gold') {
+          return ['#fef08a', '#fbbf24', '#f59e0b', '#ffffff', '#fde68a'];
+        }
+        if (state.theme === 'theme-pine') {
+          return ['#6ee7b7', '#fda4af', '#fef3c7', '#34d399', '#ffffff'];
+        }
+        return ['#38bdf8', '#a855f7', '#f472b6', '#ffffff', '#a5f3fc'];
+      }
+
+      function spawnBurst(x, y, count) {
+        const palette = getThemeColors();
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.5 + Math.random() * 4.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.7,
+            size: 1.8 + Math.random() * 2.8,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.018
+          });
+        }
+        if (!rafId) animateParticles();
+      }
+
+      function animateParticles() {
+        const rect = card.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.075;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(animateParticles);
+        } else {
+          rafId = null;
+          ctx.clearRect(0, 0, rect.width, rect.height);
+        }
+      }
+
+      function launchSaluteShow() {
+        const rect = card.getBoundingClientRect();
+        spawnBurst(rect.width * 0.28, rect.height * 0.28, 30);
+        setTimeout(() => spawnBurst(rect.width * 0.72, rect.height * 0.24, 32), 170);
+        setTimeout(() => spawnBurst(rect.width * 0.5, rect.height * 0.42, 40), 340);
+      }
+
+      /* ===== 7. Обработчики событий ===== */
+      segBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyMode(btn.dataset.mode);
+          saveState();
+        });
+      });
+
+      themeDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          applyTheme(dot.dataset.theme);
+          saveState();
+        });
+      });
+
+      quizRandomBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        QUESTIONS.forEach((q) => {
+          state.selections[q.id] = q.options[Math.floor(Math.random() * q.options.length)];
+        });
+        saveState();
+        renderQuiz(true);
+        launchSaluteShow();
+      });
+
+      quizResetBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.selections = {};
+        saveState();
+        renderQuiz(false);
+      });
+
+      editBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) closeModal();
+      });
+
+      resetCardBtn.addEventListener('click', () => {
+        recipientInput.value = DEFAULTS.recipient;
+        greetingInput.value = DEFAULTS.greeting;
+      });
+
+      saveCardBtn.addEventListener('click', () => {
+        state.recipient = recipientInput.value.trim();
+        state.greeting = greetingInput.value.trim() || DEFAULTS.greeting;
+        saveState();
+        renderClassic();
+        closeModal();
+      });
+
+      fireworksBtn.addEventListener('click', launchSaluteShow);
+
+      card.addEventListener('click', (e) => {
+        const rect = card.getBoundingClientRect();
+        spawnBurst(e.clientX - rect.left, e.clientY - rect.top, 26);
+      });
+
+      cleanBtn.addEventListener('click', () => {
+        document.body.classList.add('clean-mode');
+        document.body.classList.remove('show-exit');
+        if (state.mode === 'quiz') renderQuiz(true);
+        launchSaluteShow();
+      });
+
+      document.body.addEventListener('click', (e) => {
+        if (!document.body.classList.contains('clean-mode')) return;
+        if (e.target === exitCleanBtn) return;
+        document.body.classList.add('show-exit');
+        clearTimeout(hideExitTimer);
+        hideExitTimer = setTimeout(() => {
+          document.body.classList.remove('show-exit');
+        }, 3200);
+      });
+
+      exitCleanBtn.addEventListener('click', () => {
+        clearTimeout(hideExitTimer);
+        document.body.classList.remove('clean-mode', 'show-exit');
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        loadState();
+        initSnow();
+        applyTheme(state.theme);
+        applyMode(state.mode);
+        resizeCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
